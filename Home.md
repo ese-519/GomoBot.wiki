@@ -102,6 +102,7 @@ The gomoku algorithm is really smart. We cannot defeat it. The game algorithm ta
 Usually, openmv can detect all of black pieces on the board. However, the poor quality of camera makes it miss some pieces. For now, our solution is to loop more times to increase the chance of finding a piece. However, it still cannot make sure it is always correct. Hence, the backup is that we can enter the new move piece coordinate manually in case the circle detection has problem. Note the above picture shows the image captured by openmv. Its low pixel is the main reason.
 
 The robot arm moves smoothly and precisely. It can reach every intersection of the board and put the piece over there. Moreover, the pump ensures arm can grab the pieces. However we move the arm, the piece won’t drop.
+
 ![game example1](https://github.com/ese-519/GomoBot/blob/master/pics/game%20example1.jpg)
 ![game example2](https://github.com/ese-519/GomoBot/blob/master/pics/game%20example2.jpg)
 
