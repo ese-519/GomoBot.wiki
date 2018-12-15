@@ -1,23 +1,22 @@
-GomoBot
+# GomoBot
 
-Yifeng Zhang/ Zhiheng Zhang
-Baseline goals 
-(Achieved) Computer rebuild the game successfully with image feedback.
+## Baseline goals 
+1. Computer rebuild the game successfully with image feedback.
 The computer can detect where the pieces are with the OpenMV camera and rebuild the map in terminal. See the video below for demo.
-(Achieved) Given a command, robot arm can pick up and place a piece in the right place. 
+2. Given a command, robot arm can pick up and place a piece in the right place. 
 The robot can pick up and place a piece to any coordinates in the board. See the video link below for the demo.
-
-(Achieved) The system can play the game with a human.  See the video link below for the demo.
+3. The system can play the game with a human.  See the video link below for the demo.
 Reach goals
 
-(Achieved)Use a motion planning algorithm to plan a smooth path 
+## Reach goals
+Use a motion planning algorithm to plan a smooth path 
 Verified to be less efficient with larger error in a obstacle free space comparing to direct command with inverse kinematics.
-(Achieved)Train the artificial intelligence to be unbeatable 
+Train the artificial intelligence to be unbeatable 
 Used a cost driven algorithm by formulating the game as a zero-sum game. The computer computes all location’s cost and pick the best one.
-(Partially Achieved) A robust system with one-click play 
+A robust system with one-click play 
 
 
-Problem
+## Motivation
 As stated in the Motivation section, the idea behind the project is to build a complete robotic system that could play Go game with people with camera and robotic arm. However, given the technology behind the project involves the state-of-art technologies that are useful to variable products, we can easily scale the technology and achieve different purposes with the very same system. For example, with the camera and robotic arm, we could place such system in manufacturing factories to increase the productivity of the assembly line. Similarly, such systems could be used in the stores to help with sorting and organising different products by detecting the objects with camera and pick&place them into different sections. The core concept behind the robotic system is that robots could achieve better productivity as they could work nonstop with electricity and a robust system design. In our opinion, ten years from now, robotic systems with a robot arm, a camera and potentially other sensors will be widely used in our everyday life and helping the human society. 
 
 To achieve a complete Gomoku robot system, we use the concept of the sense, plan and act predominant robot control methodology. First, the camera takes the input from the board and detect the pieces through blob detection. The microcontroller then transforms the pixel coordinate position to board coordinate position and send it to the computer. Second, the computer takes the input and plan for the next move. Finally, the computer commands the robot arm to pick up a piece and place it at target position. The details and result for each step are going to be presented and explained in the following sections.
