@@ -9,23 +9,22 @@ The robot can pick up and place a piece to any coordinates in the board. See the
 Reach goals
 
 ## Reach goals
-Use a motion planning algorithm to plan a smooth path 
-Verified to be less efficient with larger error in a obstacle free space comparing to direct command with inverse kinematics.
-Train the artificial intelligence to be unbeatable 
-Used a cost driven algorithm by formulating the game as a zero-sum game. The computer computes all location’s cost and pick the best one.
-A robust system with one-click play 
+1. Use a motion planning algorithm to plan a smooth path.
+2. Train the artificial intelligence to be unbeatable. Used a cost driven algorithm by formulating the game as a zero-sum game. The computer computes all location’s cost and pick the best one.
+3. A robust system with one-click play 
 
 
 ## Motivation
 As stated in the Motivation section, the idea behind the project is to build a complete robotic system that could play Go game with people with camera and robotic arm. However, given the technology behind the project involves the state-of-art technologies that are useful to variable products, we can easily scale the technology and achieve different purposes with the very same system. For example, with the camera and robotic arm, we could place such system in manufacturing factories to increase the productivity of the assembly line. Similarly, such systems could be used in the stores to help with sorting and organising different products by detecting the objects with camera and pick&place them into different sections. The core concept behind the robotic system is that robots could achieve better productivity as they could work nonstop with electricity and a robust system design. In our opinion, ten years from now, robotic systems with a robot arm, a camera and potentially other sensors will be widely used in our everyday life and helping the human society. 
 
 To achieve a complete Gomoku robot system, we use the concept of the sense, plan and act predominant robot control methodology. First, the camera takes the input from the board and detect the pieces through blob detection. The microcontroller then transforms the pixel coordinate position to board coordinate position and send it to the computer. Second, the computer takes the input and plan for the next move. Finally, the computer commands the robot arm to pick up a piece and place it at target position. The details and result for each step are going to be presented and explained in the following sections.
-System architecture
+
+## System architecture
 
 The system architecture is shown in Figure above. The system starts by detecting pieces on the game board. When the OpenMV camera receives the raw image input from the sensor, it first filter the image to make it more contrast and grayscale the picture. Greyscale is being used to increase the possibility of detecting the pieces successfully since all pieces are either black or white. Then we perform a blob detection algorithm on the picture to find all circles in the picture within a given parameters. Color segmentation is used here to detect black and white pieces respectively. Once the pieces’ locations are detected in the pixels’ coordinates, we remap the coordinates to the board’s coordinates by linearly transforming the coordinates with detected board corner coordinates. The board coordinates of the detected pieces will be send to a Mbed STM32 microcontroller and then to the computer through UART. Once we receive the coordinates of the pieces on board at the computer side, we can compute the next step robot should move by solving the cost function for each possible moving in the board. The next move’s coordinate will then be transformed to the robot arm’s coordinate. The computer calculates the paths to place the piece and send the commands to the arm through UART. The arm starts to follow the command and act when it receives command. The whole process will loop until the either player or computer has five pieces in a row and wins the game.
 
-Hardware effort
-Openmv
+## Hardware effort
+### Openmv
 We chose OpenMV CAM M7 to detect board and pieces. It is a small, low cost, microcontroller camera. It has a STM32F765VI ARM Cortex M7 processor running at 216MHz with 512 KB of RAM, 2 MB of flash 640 * 480 camera. Besides,  it has a pretty cool IDE which allows us to detect objects in real time.
  
 
